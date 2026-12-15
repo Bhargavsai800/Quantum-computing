@@ -1,1 +1,57 @@
+SHOR'S ALGORITHM - STEPS
 
+Goal: Factor a number N into p * q
+Example: N = 15 -> 3 * 5
+Used to break RSA encryption.
+
+STEP 1: PICK A RANDOM NUMBER
+Pick a random a where 1 < a < N
+Check gcd(a, N)
+If gcd != 1, you already found a factor. Stop.
+If gcd == 1, continue.
+Example: N=15, pick a=7, gcd(7,15)=1
+
+STEP 2: TURN FACTORING INTO PERIOD FINDING
+Define function: f(x) = a^x mod N
+Find its period r.
+Period means smallest r where f(x+r) = f(x)
+
+Example for N=15, a=7:
+7^0 mod 15 = 1
+7^1 mod 15 = 7
+7^2 mod 15 = 4
+7^3 mod 15 = 13
+7^4 mod 15 = 1 -> repeats
+So period r = 4
+
+STEP 3: QUANTUM PERIOD FINDING (Quantum Part)
+A. Superposition: Put first register in superposition of all x values
+B. Modular Exponentiation: Compute f(x) = a^x mod N in second register
+C. Quantum Fourier Transform (QFT): Apply QFT to first register to find frequency
+D. Measure: Measure first register and calculate r using continued fractions
+
+Classical computer checks one by one.
+Quantum computer checks all at once in superposition.
+
+STEP 4: CHECK IF PERIOD IS USEFUL
+Two conditions:
+1. r must be EVEN
+2. a^(r/2) mod N must NOT be N-1 (i.e. not -1)
+
+If not satisfied, go back to Step 1 and pick a new a.
+Example: r=4 is even, 7^2 mod 15 = 4, not 14. So good.
+
+STEP 5: GET THE FACTORS
+Compute:
+Factor 1 = gcd(a^(r/2) + 1, N)
+Factor 2 = gcd(a^(r/2) - 1, N)
+
+Example:
+gcd(7^2 + 1, 15) = gcd(50, 15) = 5
+gcd(7^2 - 1, 15) = gcd(48, 15) = 3
+Factors are 3 and 5. Done.
+
+SUMMARY
+Classical part: Pick a, check gcd, get factors at end
+Quantum part: Find period r using Superposition + QFT
+Why it matters: RSA depends on factoring being hard. Shor makes it easy.
