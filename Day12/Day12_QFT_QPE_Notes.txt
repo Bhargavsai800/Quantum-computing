@@ -1,1 +1,70 @@
+DAY 12 – QUANTUM FOURIER TRANSFORM (QFT) AND QUANTUM PHASE ESTIMATION (QPE)
 
+1. QUANTUM FOURIER TRANSFORM (QFT)
+
+Definition:
+The Quantum Fourier Transform is a quantum operation that transforms the amplitudes of a quantum state into its discrete Fourier basis representation. It is the quantum version of the Discrete Fourier Transform (DFT).
+
+Purpose:
+QFT helps reveal phase and periodicity information encoded in quantum states. It is an important component of several quantum algorithms, including Quantum Phase Estimation and Shor's algorithm.
+
+Basic idea:
+- It acts on the amplitudes of a register of qubits.
+- It converts information from the computational basis into a Fourier basis.
+- Hadamard gates and controlled-phase rotation gates are used to build a QFT circuit.
+- A swap operation may be used at the end to put the output qubits in the standard order.
+
+For an n-qubit register, the QFT operates on 2^n basis states.
+
+2. QUANTUM PHASE ESTIMATION (QPE)
+
+Definition:
+Quantum Phase Estimation is a quantum algorithm used to estimate the phase associated with an eigenvalue of a unitary operator.
+
+Mathematical idea:
+If a unitary operator U acts on an eigenstate |ψ⟩ as
+
+U|ψ⟩ = e^(2πiθ)|ψ⟩
+
+then QPE estimates the value of θ.
+
+Main steps:
+1. Prepare a counting register in an equal superposition using Hadamard gates.
+2. Prepare an eigenstate of the unitary operator.
+3. Apply controlled powers of the unitary operator to encode the phase.
+4. Apply the inverse Quantum Fourier Transform to the counting register.
+5. Measure the counting register to obtain an estimate of the phase.
+
+Role of inverse QFT:
+The inverse QFT converts the phase information encoded in the counting register into a form that can be read through measurement.
+
+3. RELATIONSHIP BETWEEN QFT AND QPE
+
+- QFT is a transformation between the computational basis and the Fourier basis.
+- QPE uses controlled operations to encode an unknown phase into a quantum register.
+- The inverse QFT is then used in QPE to extract an estimate of that phase.
+- Therefore, understanding QFT helps in understanding how QPE works.
+
+4. APPLICATIONS
+
+Quantum Fourier Transform:
+- Quantum Phase Estimation
+- Shor's factoring algorithm
+- Quantum algorithms that use periodicity or phase information
+
+Quantum Phase Estimation:
+- Estimating eigenphases of unitary operators
+- Quantum chemistry and energy estimation methods
+- Studying properties of quantum systems
+
+5. KEY DIFFERENCE
+
+QFT:
+A quantum transformation that changes the basis representation of a quantum state.
+
+QPE:
+An algorithm that estimates the phase of an eigenvalue of a unitary operator and uses the inverse QFT as a key step.
+
+6. DAY 12 LEARNING SUMMARY
+
+Today, I studied the Quantum Fourier Transform (QFT) and Quantum Phase Estimation (QPE). I learned their basic concepts, working principles, circuit components, and applications. I also explored how the inverse QFT is used within QPE to extract phase information. These concepts provide useful background for studying advanced quantum algorithms, including the Variational Quantum Eigensolver (VQE).
